@@ -1047,6 +1047,36 @@ const HSB_PROFILE_KEYS = ["version", "sysreq", "licenseLimits", "licenseDuration
 // Answers Humble Bundle doesn't require: never listed as missing
 const HSB_OPTIONAL_KEYS = ["extraImages"];
 
+// Problems saved by older versions are plain text: work out where each one belongs from its wording
+function tidyProblemMsg(m) {
+  return String(m || "").replace(/: columns? (\d+ columns|[A-Z]+(?:, [A-Z]+)*) differs? from the first course\. The download uses one value for all\./,
+    (_, c) => { const many = /columns$/.test(c) || c.includes(","); return `: ${/^\d/.test(c) ? c : "column" + (many ? "s " : " ") + c} ${many ? "have" : "has"} a different answer from the first course. The download uses one answer for every course, the one in the Publisher step.`; });
+}
+function inferProblemTarget(m, products) {
+  m = String(m || ""); products = products || [];
+  const norm = s => String(s).toLowerCase().replace(/…$/, "").replace(/[^a-z0-9]/g, "");
+  const byName = n => { const k = norm(n); if (!k) return -1; return products.findIndex(p => { const pn = norm(p.name); return pn === k || pn.startsWith(k); }); };
+  const row = m.match(/Assets Req List row \d+ \(([^)]+)\)/);
+  if (row) {
+    const lab = row[1].toLowerCase().replace(/…$/, "").trim();
+    const hit = HSB_ASSET_LABELS.find(([, pre]) => lab.startsWith(pre) || pre.startsWith(lab));
+    if (hit && HSB_PROFILE_KEYS.concat(["redeemUrl", "iconUrl"]).includes(hit[0])) return { type: "profile", key: hit[0] };
+  }
+  const lu = m.match(/^Line-up & Tiers ([A-Z])\d+: .* for “(.+?)”/);
+  if (lu) {
+    if (lu[1] === "E") return { type: "profile", key: "developer" };
+    if (lu[1] === "F") return { type: "profile", key: "publisher" };
+    const i = byName(lu[2]); const f = { B: "tiers", C: "link", D: "price" }[lu[1]];
+    return i >= 0 && f ? { type: "product", i, f } : null;
+  }
+  let q = m.match(/It should be “(.+?)”/) || m.match(/Line-up row \d+ says “(.+?)”/);
+  if (q) { const i = byName(q[1]); return i >= 0 ? { type: "product", i, f: "name" } : null; }
+  q = m.match(/^“(.+?)” \(Line-up row \d+\) has no column/);
+  if (q) { const i = byName(q[1]); return i >= 0 ? { type: "product", i, f: "description" } : null; }
+  q = m.match(/(description|artwork link|boxshot link|MSRP) is empty for “(.+?)”/) || m.match(/^Price (mismatch) for “(.+?)”/);
+  if (q) { const i = byName(q[2]); const f = { description: "description", "artwork link": "artwork", "boxshot link": "artwork", MSRP: "price", mismatch: "price" }[q[1]]; return i >= 0 ? { type: "product", i, f } : null; }
+  return null;
+}
 function hsbColNum(letters) { let n = 0; for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64); return n; }
 function hsbColName(n) { let s = ""; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - 1 - m) / 26; } return s; }
 function hsbSplitRef(ref) { const m = /^([A-Z]+)(\d+)$/.exec(ref); return { col: hsbColNum(m[1]), row: +m[2] }; }
@@ -1324,7 +1354,8 @@ function normalise(s) {
   s.bundle = Object.assign({ title: "", launch: "", end: "", finalizedBy: "", assetsDue: "", extension: "", charities: "", tiers: ["5", "8", "15"] }, s.bundle || {});
   s.profile = Object.assign({}, s.profile || {});
   s.marketing = Object.assign({ t1: "", t2: "", t3: "" }, s.marketing || {});
-  s.importProblems = (Array.isArray(s.importProblems) ? s.importProblems : []).map(x => typeof x === "string" ? { msg: x, target: null } : x);
+  s.importProblems = (Array.isArray(s.importProblems) ? s.importProblems : []).map(x => typeof x === "string" ? { msg: x, target: null } : x)
+    .map(x => ({ msg: tidyProblemMsg(x.msg), target: x.target || inferProblemTarget(x.msg, s.products) }));
   s.products = (s.products || []).map(p => Object.assign({ name: "", tiers: "", link: "", price: "", artwork: "", description: "", top5: "", quotes: "", notes: "", guessed: false, aiSource: "" }, p));
 }
 function loadDraft() { try { const t = localStorage.getItem(DRAFT_KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
@@ -2538,7 +2569,7 @@ $("unlockSkip").onclick = () => { $("unlockModal").hidden = true; conn.dismissed
 $("connectBtn").onclick = () => showUnlock("");
 
 function renderMode() {
-  $("verTag").textContent = "v8.1 · 26 Nov · " + (HAS_GAS ? "running in Apps Script" : "web version");
+  $("verTag").textContent = "v8.2 · 26 Nov · " + (HAS_GAS ? "running in Apps Script" : "web version");
   document.querySelectorAll("#aiDescBtn,#aiMktBtn,[data-ai-tier]").forEach(b => { b.classList.toggle("ai-off", !cfg.aiEnabled); b.title = cfg.aiEnabled ? "" : aiOffMsg(); });
   $("driveBtn").hidden = $("driveBtn2").hidden = !api.backend;
   $("pastBtn").hidden = $("pastBtnEmpty").hidden = !api.backend;
