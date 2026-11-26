@@ -35,6 +35,8 @@
   --shadow-2: 0 8px 28px rgba(16, 24, 18, .12);
   --radius: 12px;
   --radius-sm: 8px;
+  --control: 40px;     /* every input, select and button on one height */
+  --control-sm: 32px;
   --display: "Epilogue", "Segoe UI", system-ui, sans-serif;
   --body: "Poppins", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -72,13 +74,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .icon.sm { width: 15px; height: 15px; }
 
 /* ---------- buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-weight: 500; font-size: 14px; cursor: pointer; white-space: nowrap; transition: background .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--control); padding: 0 16px; line-height: 1; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-weight: 500; font-size: 14px; cursor: pointer; white-space: nowrap; transition: background .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); }
 .btn:hover { border-color: var(--brand); background: var(--surface-2); }
 .btn.primary { background: var(--brand-strong); border-color: var(--brand-strong); color: #fff; font-weight: 600; }
 .btn.primary:hover { background: #256b2d; border-color: #256b2d; }
 .btn.ghost { border-color: transparent; background: transparent; }
 .btn.ghost:hover { background: var(--surface-2); }
-.btn.small { min-height: 34px; padding: 5px 12px; font-size: 13px; border-radius: 8px; }
+.btn.small { height: var(--control-sm); padding: 0 12px; font-size: 13px; border-radius: 8px; gap: 6px; }
 .btn.danger { color: var(--bad); }
 .btn.danger:hover { border-color: var(--bad); background: var(--bad-bg); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
@@ -93,37 +95,37 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .appbar-in { max-width: 1120px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 16px; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 15px; white-space: nowrap; }
 .logo svg { width: 30px; height: 30px; border-radius: 8px; }
-.title-input { flex: 1; min-width: 120px; border: 1px solid transparent; background: transparent; border-radius: 8px; padding: 6px 10px; font-family: var(--display); font-size: 17px; font-weight: 600; color: var(--ink); }
-.title-input:hover { border-color: var(--line); }
+.title-input { flex: 1; min-width: 120px; height: var(--control); border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 0 12px; font-family: var(--display); font-size: 17px; font-weight: 600; color: var(--ink); }
+.title-input:hover { border-color: var(--line-strong); }
 .title-input:focus { border-color: var(--brand); background: var(--surface); outline: none; box-shadow: 0 0 0 3px var(--tint); }
 .title-input.missing { border-color: var(--bad); background: var(--bad-bg); }
 .title-input::placeholder { color: var(--muted); font-weight: 500; }
 .appbar-actions { display: flex; align-items: center; gap: 8px; position: relative; }
-.status-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px 4px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; color: var(--ink-2); }
+.status-chip { display: inline-flex; align-items: center; gap: 8px; height: var(--control); padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; color: var(--ink-2); }
 .status-chip:hover { border-color: var(--line-strong); }
-.status-chip .ring { --p: 0; width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(var(--brand) calc(var(--p) * 1%), var(--line) 0); display: grid; place-items: center; }
-.status-chip .ring::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); }
+.status-chip .ring { --p: 0; width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(var(--brand) calc(var(--p) * 1%), var(--line) 0); display: grid; place-items: center; }
+.status-chip .ring::after { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); }
 .status-chip.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); }
-.status-chip.bad .dot, .status-chip.ok .dot { width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 6px; }
+.status-chip.bad .dot, .status-chip.ok .dot { width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 8px; }
 .status-chip.bad .dot { background: var(--bad); }
 .status-chip.ok { color: var(--ok); }
 .status-chip.ok .dot { background: var(--brand); }
 
-.steps { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.steps { max-width: 1120px; margin: 0 auto; padding: 0 12px; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
 .steps::-webkit-scrollbar { display: none; }
-.step-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px 12px; border: 0; background: none; color: var(--muted); font-weight: 500; font-size: 14px; cursor: pointer; white-space: nowrap; border-radius: 8px 8px 0 0; }
+.step-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font-weight: 500; font-size: 14px; cursor: pointer; white-space: nowrap; border-radius: 8px 8px 0 0; }
 .step-tab:hover { color: var(--ink); }
 .step-tab .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-size: 12px; font-weight: 600; }
 .step-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
-.step-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px; border-radius: 3px; background: var(--brand); }
+.step-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px; background: var(--brand); }
 .step-tab[aria-selected="true"] .num { background: var(--brand-strong); border-color: var(--brand-strong); color: #fff; }
-.badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: inline-grid; place-items: center; background: var(--warn-bg); color: var(--warn); }
+.badge { min-width: 20px; height: 20px; padding: 0 6px; line-height: 1; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: inline-grid; place-items: center; background: var(--warn-bg); color: var(--warn); }
 .badge.bad { background: var(--bad-bg); color: var(--bad); }
 .badge.ok { background: var(--tint); color: var(--ok); }
 
 /* ---------- menus ---------- */
 .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; min-width: 260px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-2); padding: 6px; display: grid; gap: 2px; }
-.menu-item { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: none; text-align: left; font-size: 14px; color: var(--ink); cursor: pointer; text-decoration: none; }
+.menu-item { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: none; text-align: left; font-size: 14px; color: var(--ink); cursor: pointer; text-decoration: none; }
 .menu-item:hover, .menu-item:focus-visible { background: var(--surface-2); }
 .menu-item .icon { margin-top: 2px; color: var(--ink-2); }
 .menu-item small { display: block; color: var(--muted); font-size: 12px; }
@@ -133,33 +135,39 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .menu-wrap { position: relative; }
 
 /* ---------- layout ---------- */
-main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 80px; }
-.step { display: grid; gap: 20px; animation: stepIn .22s var(--ease); }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+.step > .step-head { margin-bottom: 8px; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; animation: stepIn .22s var(--ease); }
 @keyframes stepIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.step-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
-.step-head .lead { color: var(--muted); margin-top: 6px; max-width: 62ch; }
+.step-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.step-head > div:first-child { flex: 1 1 420px; min-width: 0; }
+.step-head .lead { color: var(--muted); margin-top: 8px; max-width: 72ch; text-wrap: pretty; }
 .step-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); }
-.card-pad { padding: 20px; display: grid; gap: 16px; }
+.card-pad { padding: 20px; display: grid; gap: 16px; align-content: start; }
 .card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .card-title p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-details.card > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+details.card > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; align-items: center; gap: 16px; border-radius: var(--radius); }
+details.card > summary > div:first-child { flex: 1; min-width: 0; }
+details.card > summary:hover .chev { color: var(--ink); }
 details.card > summary::-webkit-details-marker { display: none; }
 details.card > summary .chev { transition: transform .2s var(--ease); color: var(--muted); }
 details.card[open] > summary .chev { transform: rotate(90deg); }
 details.card > .card-pad { padding-top: 0; }
-.step-nav { display: flex; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.step-nav { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; }
 
 /* ---------- fields ---------- */
-.grid { display: grid; gap: 14px 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.field { display: grid; gap: 6px; align-content: start; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; }
+.field { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.field > label, .field > .label { line-height: 20px; min-height: 20px; }
 .field label, .label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
 .field .hint, .hint { font-size: 12px; color: var(--muted); }
 .wide { grid-column: 1 / -1; }
 input[type=text], input[type=url], input[type=number], input[type=date], input[type=email], input[type=password], select, textarea {
-  width: 100%; min-height: 42px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 10px; padding: 9px 12px; font-size: 14px; transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+  width: 100%; height: var(--control); border: 1px solid var(--line-strong); background: var(--surface); border-radius: 10px; padding: 0 12px; font-size: 14px; line-height: 1.4; transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
 }
-textarea { min-height: 96px; resize: vertical; line-height: 1.55; }
+textarea { height: auto; min-height: 96px; padding: 10px 12px; resize: vertical; line-height: 1.55; }
+input[type=search] { -webkit-appearance: none; appearance: none; }
 input:focus, select:focus, textarea:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px var(--tint); }
 input.missing, select.missing, textarea.missing { border-color: var(--bad); background: var(--bad-bg); }
 input.warnf, textarea.warnf { border-color: var(--warn); background: var(--warn-bg); }
@@ -169,7 +177,7 @@ input.warnf, textarea.warnf { border-color: var(--warn); background: var(--warn-
 .cell-note.warn { color: var(--warn); }
 .link-cell { display: flex; gap: 6px; align-items: center; }
 .link-cell input { flex: 1; min-width: 0; }
-a.open-link { flex: none; display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line-strong); color: var(--brand-ink); background: var(--surface); }
+a.open-link { flex: none; display: inline-grid; place-items: center; width: var(--control); height: var(--control); border-radius: 10px; border: 1px solid var(--line-strong); color: var(--brand-ink); background: var(--surface); }
 a.open-link:hover { border-color: var(--brand); background: var(--tint); }
 .flash { animation: flash 1.2s ease-out; }
 @keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 45%, transparent); } 100% { box-shadow: none; } }
@@ -187,12 +195,12 @@ a.open-link:hover { border-color: var(--brand); background: var(--tint); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
 .seg b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .course-list { list-style: none; margin: 0; padding: 0; display: grid; }
-.course { display: grid; grid-template-columns: 1fr auto auto 20px; align-items: center; gap: 14px; padding: 12px 16px; border-top: 1px solid var(--line); cursor: pointer; transition: background .15s var(--ease); }
+.course { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 18px; align-items: center; gap: 16px; padding: 12px 16px; min-height: 64px; border-top: 1px solid var(--line); cursor: pointer; transition: background .15s var(--ease); }
 .course:first-child { border-top: 0; }
 .course:hover { background: var(--surface-2); }
 .course.active { background: var(--tint); }
-.course-open { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; border: 0; background: none; text-align: left; padding: 0; cursor: pointer; min-width: 0; color: inherit; }
-.c-num { width: 26px; height: 26px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.course-open { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: center; border: 0; background: none; text-align: left; padding: 0; cursor: pointer; min-width: 0; color: inherit; }
+.c-num { width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .course.has-bad .c-num { background: var(--bad-bg); color: var(--bad); }
 .course.has-warn .c-num { background: var(--warn-bg); color: var(--warn); }
 .c-main { display: grid; gap: 1px; min-width: 0; }
@@ -205,12 +213,13 @@ a.open-link:hover { border-color: var(--brand); background: var(--tint); }
 .c-alert.warn { color: var(--warn); }
 .c-alert:empty { display: none; }
 .tiers { display: inline-flex; gap: 4px; }
-.tier-chip { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); transition: background .15s var(--ease); }
+.tier-chip { width: var(--control-sm); height: var(--control-sm); padding: 0; line-height: 1; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); transition: background .15s var(--ease); }
 .tier-chip:hover { border-color: var(--brand); }
 .tier-chip.on { background: var(--brand-strong); border-color: var(--brand-strong); color: #fff; }
 .tiers.missing .tier-chip { border-color: var(--bad); }
 .c-status { display: inline-flex; gap: 4px; }
-.st { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+.course .tiers, .c-status { align-items: center; }
+.st { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 32px; height: 28px; padding: 0; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
 .st.done { border-color: transparent; background: var(--tint); color: var(--ok); }
 .st.bad { border-color: transparent; background: var(--bad-bg); color: var(--bad); }
 .st.warn { border-color: transparent; background: var(--warn-bg); color: var(--warn); }
@@ -222,19 +231,19 @@ a.open-link:hover { border-color: var(--brand); background: var(--tint); }
 @keyframes fade { from { opacity: 0; } }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); z-index: 51; background: var(--surface); box-shadow: var(--shadow-2); display: grid; grid-template-rows: auto 1fr auto; animation: slideIn .25s var(--ease); }
 @keyframes slideIn { from { transform: translateX(24px); opacity: 0; } }
-.drawer-head { display: flex; align-items: center; gap: 6px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
+.drawer-head { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--line); }
 .drawer-head h2 { flex: 1; font-size: 15px; }
 .drawer-body { overflow: auto; padding: 20px; }
-.drawer-body .dform { display: grid; gap: 18px; }
-.drawer-foot { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.drawer-body .dform { display: grid; gap: 20px; }
+.drawer-foot { display: flex; align-items: center; gap: 8px; height: 64px; padding: 0 20px; border-top: 1px solid var(--line); }
 .drawer-foot .spacer { flex: 1; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .art-preview { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center; padding: 10px; border: 1px dashed var(--line-strong); border-radius: 10px; font-size: 12.5px; color: var(--muted); }
 .art-preview .thumb { width: 72px; height: 96px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; overflow: hidden; }
 .art-preview .thumb img { max-width: 100%; max-height: 100%; }
 .notice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; font-size: 13px; background: var(--warn-bg); color: var(--warn); }
 .notice.info { background: var(--tint); color: var(--ok); }
-.desc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.desc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; min-height: var(--control-sm); }
 .desc-meta { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
 .desc-findings { display: flex; flex-wrap: wrap; gap: 6px; }
 .desc-findings:empty { display: none; }
@@ -249,27 +258,28 @@ details.more[open] > summary .chev { transform: rotate(90deg); }
 details.more > .dform { margin-top: 14px; }
 
 /* ---------- tiers step ---------- */
-.tier-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.tier-card { padding: 18px; display: grid; gap: 10px; }
+.tier-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tier-card { padding: 20px; display: grid; gap: 12px; min-width: 0; }
 .tier-card .t-head { display: flex; justify-content: space-between; align-items: baseline; }
 .tier-card .t-name { font-family: var(--display); font-weight: 700; }
 .tier-card .t-price { display: flex; align-items: center; gap: 6px; }
 .tier-card .t-price span { font-size: 20px; font-weight: 600; color: var(--muted); }
-.tier-card .t-price input { font-size: 20px; font-weight: 600; font-family: var(--display); max-width: 110px; }
+.tier-card .t-price input { font-size: 20px; font-weight: 600; font-family: var(--display); max-width: 120px; height: 48px; }
 .tier-card .t-stat { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tier-card .t-stat b { color: var(--ink); }
-.tier-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.tier-col { background: var(--surface-2); border-radius: 10px; padding: 12px; min-height: 80px; }
-.tier-col h3 { font-size: 13px; margin-bottom: 8px; display: flex; justify-content: space-between; }
-.tier-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tier-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.tier-col { background: var(--surface-2); border-radius: 10px; padding: 12px; min-height: 80px; min-width: 0; align-content: start; }
+.tier-col h3 { font-size: 13px; height: 20px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+.tier-col ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.tier-col li { min-width: 0; }
 .tier-col li > button { display: block; width: 100%; min-height: 34px; text-align: left; font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: border-color .15s var(--ease); }
 .tier-col li > button:hover { border-color: var(--brand); }
 .tier-col .empty-col { color: var(--muted); font-size: 12.5px; }
 .quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); }
-.quick input[type=number] { width: 72px; min-height: 36px; padding: 6px 8px; }
+.quick input[type=number] { width: 72px; height: var(--control-sm); padding: 0 10px; }
 .top5 { display: grid; gap: 8px; }
-.top5-row { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center; }
-.top5-row .rank { width: 28px; height: 28px; border-radius: 8px; background: var(--tint); color: var(--brand-ink); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.top5-row { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: center; }
+.top5-row .rank { width: 32px; height: 32px; border-radius: 8px; background: var(--tint); color: var(--brand-ink); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
 
 /* ---------- marketing ---------- */
 .mkt-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
@@ -277,53 +287,73 @@ details.more > .dform { margin-top: 14px; }
 .mkt-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ---------- publisher ---------- */
-.profile-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.profile-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 .profile-bar .field { min-width: 220px; flex: 1; }
-.pgroup-status { font-size: 12.5px; font-weight: 500; }
+.pgroup-status { font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.opt { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: 1px; }
 .pgroup-status.ok { color: var(--ok); }
 .pgroup-status.todo { color: var(--muted); }
 
 /* ---------- review ---------- */
-.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 2px; box-shadow: var(--shadow-1); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 4px; align-content: start; box-shadow: var(--shadow-1); font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
+.tile:hover { border-color: var(--line-strong); box-shadow: var(--shadow-2); }
 .tile .k { font-size: 12.5px; color: var(--muted); }
 .tile .v { font-family: var(--display); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tile .s { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tile.status { border-left: 4px solid var(--ok); }
-.tile.status.has-bad { border-left-color: var(--bad); }
-.tile.status.has-warn { border-left-color: var(--warn); }
-.tile.status.in-progress { border-left-color: var(--line-strong); }
-.check-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.count-pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.tile.status { box-shadow: inset 4px 0 0 var(--ok), var(--shadow-1); }
+.tile.status.has-bad { box-shadow: inset 4px 0 0 var(--bad), var(--shadow-1); }
+.tile.status.has-warn { box-shadow: inset 4px 0 0 var(--warn), var(--shadow-1); }
+.tile.status.in-progress { box-shadow: inset 4px 0 0 var(--line-strong), var(--shadow-1); }
+.check-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 28px; }
+.check-head .linkish { margin-left: 4px; }
+.count-pill { display: inline-flex; align-items: center; height: 28px; font: inherit; font-size: 12.5px; font-weight: 600; padding: 0 12px; border-radius: 999px; border: 0; }
+button.count-pill { cursor: pointer; transition: filter .15s var(--ease); }
+button.count-pill:hover { filter: brightness(.96); text-decoration: underline; text-underline-offset: 2px; }
 .count-pill.bad { background: var(--bad-bg); color: var(--bad); }
 .count-pill.warn { background: var(--warn-bg); color: var(--warn); }
 .count-pill.ok { background: var(--tint); color: var(--ok); }
 .issue-group { display: grid; gap: 8px; }
 .issue-group h3 { font-size: 13px; font-family: var(--body); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .issues { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.issues li { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; border: 1px solid var(--line); background: var(--surface); }
-.issues li.bad { border-left: 3px solid var(--bad); }
-.issues li.warn { border-left: 3px solid var(--warn); }
-.pill { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 999px; flex: none; }
+.issues li { display: flex; align-items: center; border-radius: 10px; font-size: 13.5px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.issues li.bad { box-shadow: inset 3px 0 0 var(--bad); }
+.issues li.warn { box-shadow: inset 3px 0 0 var(--warn); }
+.issue-main { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px 10px 16px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: background .15s var(--ease); }
+button.issue-main:hover { background: var(--surface-2); }
+button.issue-main:hover .msg { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.issue-main.static { cursor: default; }
+.issue-main .pill { margin-top: 1px; }
+.issue-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.issue-text .msg { line-height: 1.45; }
+.issue-text .where { font-size: 12px; color: var(--muted); }
+.go-chev { align-self: center; color: var(--muted); }
+button.issue-main:hover .go-chev { color: var(--brand-ink); }
+.issue-fix { flex: none; height: var(--control-sm); margin: 0 12px 0 0; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--brand-ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.issue-fix:hover { border-color: var(--brand); background: var(--tint); }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 20px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 0 8px; border-radius: 999px; flex: none; }
 .bad .pill { background: var(--bad-bg); color: var(--bad); }
 .warn .pill { background: var(--warn-bg); color: var(--warn); }
 .issues li button.go { margin-left: auto; border: 0; background: transparent; color: var(--brand-ink); font-weight: 600; cursor: pointer; font-size: 12.5px; white-space: nowrap; padding: 2px 4px; }
 .issues li button.go + button.go { margin-left: 4px; }
 .issues li button.go:hover { text-decoration: underline; }
 .all-good { color: var(--ok); font-weight: 500; }
-.progress-box { display: grid; gap: 10px; padding: 14px; border-radius: 10px; background: var(--surface-2); }
-.progress-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.pchip { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+.progress-box { display: grid; gap: 12px; padding: 16px; border-radius: 12px; background: var(--surface-2); }
+.progress-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pchip { display: inline-flex; align-items: center; gap: 4px; height: 28px; font: inherit; font-size: 12.5px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+button.pchip { cursor: pointer; transition: border-color .15s var(--ease); }
+button.pchip:hover { border-color: var(--brand); color: var(--ink); }
 .pchip b { color: var(--ink); font-weight: 600; }
 .pchip.done { background: var(--tint); border-color: transparent; color: var(--ok); }
 .pchip.done b { color: var(--ok); }
-.import-box { border: 1px solid var(--warn); border-radius: 10px; padding: 14px; display: grid; gap: 8px; background: var(--surface); }
+.import-box { border: 1px solid color-mix(in srgb, var(--warn) 55%, var(--line)); border-radius: 12px; padding: 16px; display: grid; gap: 12px; background: var(--surface); }
 .import-box .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .download-hero { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 20px; }
 .download-hero p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
 
 /* ---------- toast / popover / modals ---------- */
-.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 11px 16px; border-radius: 10px; font-size: 13.5px; z-index: 90; max-width: min(560px, 92vw); box-shadow: var(--shadow-2); }
+body.drawer-open .toast { bottom: 80px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 11px 16px; border-radius: 10px; font-size: 13.5px; z-index: 90; max-width: min(560px, 92vw); box-shadow: var(--shadow-2); }
 .toast a, .toast .linkish { color: inherit; font-weight: 600; }
 .pv { position: fixed; z-index: 95; width: 320px; max-width: calc(100vw - 16px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-2); overflow: hidden; font-size: 13px; }
 .pv-load { padding: 14px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
@@ -386,9 +416,9 @@ details.more > .dform { margin-top: 14px; }
   .appbar-in { padding: 10px 16px; gap: 10px; flex-wrap: wrap; }
   .logo span { display: none; }
   .title-input { order: 3; flex-basis: 100%; }
-  .steps { padding: 0 12px; }
+  .steps { padding: 0 4px; }
   main { padding: 20px 16px 72px; }
-  .tier-cards, .tier-board { grid-template-columns: 1fr; }
+  .tier-cards, .tier-board { grid-template-columns: minmax(0, 1fr); }
   .course { grid-template-columns: 1fr auto 16px; }
   .c-status { display: none; }
   .two { grid-template-columns: 1fr; }
@@ -396,7 +426,8 @@ details.more > .dform { margin-top: 14px; }
 @media (max-width: 520px) {
   .course { grid-template-columns: 1fr 16px; }
   .course .tiers { display: none; }
-  .status-chip .label { display: none; }
+  .status-chip { padding-right: 12px; }
+  .logo { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -552,7 +583,7 @@ details.more > .dform { margin-top: 14px; }
         </div>
       </div>
     </details>
-    <div class="step-nav"><button class="btn ghost" type="button" data-go-step="courses"><svg class="icon sm"><use href="#i-chev-l"/></svg>Courses</button><button class="btn" type="button" data-go-step="marketing">Next: Marketing<svg class="icon sm"><use href="#i-chev-r"/></svg></button></div>
+    <div class="step-nav"><button class="btn" type="button" data-go-step="courses"><svg class="icon sm"><use href="#i-chev-l"/></svg>Courses</button><button class="btn" type="button" data-go-step="marketing">Next: Marketing<svg class="icon sm"><use href="#i-chev-r"/></svg></button></div>
   </section>
 
   <!-- STEP 3: Marketing -->
@@ -564,13 +595,13 @@ details.more > .dform { margin-top: 14px; }
     <div class="card card-pad"><div class="field"><div class="mkt-head"><label for="m1">Tier 1: whole bundle overview</label><span class="mkt-meta" id="mm1"></span><button class="btn small" type="button" data-ai-tier="1">Write with AI</button></div><textarea id="m1" data-m="t1" rows="7"></textarea></div></div>
     <div class="card card-pad"><div class="field"><div class="mkt-head"><label for="m2">Tier 2</label><span class="mkt-meta" id="mm2"></span><button class="btn small" type="button" data-ai-tier="2">Write with AI</button></div><textarea id="m2" data-m="t2" rows="6"></textarea></div></div>
     <div class="card card-pad"><div class="field"><div class="mkt-head"><label for="m3">Tier 3</label><span class="mkt-meta" id="mm3"></span><button class="btn small" type="button" data-ai-tier="3">Write with AI</button></div><textarea id="m3" data-m="t3" rows="6"></textarea></div></div>
-    <div class="step-nav"><button class="btn ghost" type="button" data-go-step="tiers"><svg class="icon sm"><use href="#i-chev-l"/></svg>Tiers &amp; Top 5</button><button class="btn" type="button" data-go-step="publisher">Next: Publisher<svg class="icon sm"><use href="#i-chev-r"/></svg></button></div>
+    <div class="step-nav"><button class="btn" type="button" data-go-step="tiers"><svg class="icon sm"><use href="#i-chev-l"/></svg>Tiers &amp; Top 5</button><button class="btn" type="button" data-go-step="publisher">Next: Publisher<svg class="icon sm"><use href="#i-chev-r"/></svg></button></div>
   </section>
 
   <!-- STEP 4: Publisher -->
   <section class="step" data-panel="publisher" aria-labelledby="h-pub" hidden>
     <div class="step-head">
-      <div><h1 id="h-pub">Publisher: <span id="profileName"></span></h1><p style="margin-top:6px"><span class="brand-note" id="brandNote"></span></p><p class="lead">Licence, redemption and support answers. They are the same for every course, so save them once per brand and reuse them.</p></div>
+      <div><h1 id="h-pub">Publisher: <span id="profileName"></span></h1><p class="lead">Licence, redemption and support answers. They are the same for every course, so save them once per brand and reuse them.</p><p style="margin-top:12px"><span class="brand-note" id="brandNote"></span></p></div>
     </div>
     <div class="card card-pad">
       <div class="profile-bar">
@@ -581,7 +612,7 @@ details.more > .dform { margin-top: 14px; }
       </div>
     </div>
     <div id="profileFields" style="display:grid;gap:12px"></div>
-    <div class="step-nav"><button class="btn ghost" type="button" data-go-step="marketing"><svg class="icon sm"><use href="#i-chev-l"/></svg>Marketing</button><button class="btn" type="button" data-go-step="review">Next: Review<svg class="icon sm"><use href="#i-chev-r"/></svg></button></div>
+    <div class="step-nav"><button class="btn" type="button" data-go-step="marketing"><svg class="icon sm"><use href="#i-chev-l"/></svg>Marketing</button><button class="btn" type="button" data-go-step="review">Next: Review<svg class="icon sm"><use href="#i-chev-r"/></svg></button></div>
   </section>
 
   <!-- STEP 5: Review -->
@@ -929,30 +960,33 @@ function hsbReadWorkbook(wb) {
   products.forEach((p, i) => {
     const row = p._row; delete p._row;
     [["B", "tiers"], ["C", "course link"], ["D", "price"], ["E", "developer"], ["F", "publisher"]].forEach(([col, what]) => {
-      if (!T(s1, col + row)) problems.push(`Line-up & Tiers ${col}${row}: ${what} is empty for “${short(p.name)}”.`);
+      if (!T(s1, col + row)) problems.push({ msg: `Line-up & Tiers ${col}${row}: ${what} is empty for “${short(p.name)}”.`,
+        target: col === "E" ? { type: "profile", key: "developer" } : col === "F" ? { type: "profile", key: "publisher" } : { type: "product", i, f: { B: "tiers", C: "link", D: "price" }[col] } });
     });
     let hit = cols.find(x => x.name && !used.has(x.c) && norm(x.name) === norm(p.name));
     if (!hit && cols[i] && !used.has(cols[i].c)) {
       hit = cols[i];
-      if (!hit.name) problems.push(`Assets Req List ${L(hit.c)}${rName}: product name is empty. It should be “${short(p.name)}” (Line-up row ${row}).`);
-      else problems.push(`Assets Req List ${L(hit.c)}${rName} says “${short(hit.name)}” but Line-up row ${row} says “${short(p.name)}”.`);
+      const tn = { type: "product", i, f: "name" };
+      if (!hit.name) problems.push({ msg: `Assets Req List ${L(hit.c)}${rName}: product name is empty. It should be “${short(p.name)}” (Line-up row ${row}).`, target: tn });
+      else problems.push({ msg: `Assets Req List ${L(hit.c)}${rName} says “${short(hit.name)}” but Line-up row ${row} says “${short(p.name)}”.`, target: tn });
     }
-    if (!hit) { problems.push(`“${short(p.name)}” (Line-up row ${row}) has no column on Assets Req List.`); }
+    if (!hit) { problems.push({ msg: `“${short(p.name)}” (Line-up row ${row}) has no column on Assets Req List.`, target: { type: "product", i, f: "description" } }); }
     else {
       used.add(hit.c);
       p.description = hit.desc; p.artwork = hit.art;
       const lc = L(hit.c);
-      if (!hit.desc) problems.push(`Assets Req List ${lc}${rDesc}: description is empty for “${short(p.name)}”.`);
-      if (!hsbCellLink(s2.getCell(rArt, hit.c))) problems.push(`Assets Req List ${lc}${rArt}: artwork link is empty for “${short(p.name)}”.`);
-      if (!hsbCellLink(s2.getCell(rBox, hit.c))) problems.push(`Assets Req List ${lc}${rBox}: boxshot link is empty for “${short(p.name)}”.`);
+      const tp = f => ({ type: "product", i, f });
+      if (!hit.desc) problems.push({ msg: `Assets Req List ${lc}${rDesc}: description is empty for “${short(p.name)}”.`, target: tp("description") });
+      if (!hsbCellLink(s2.getCell(rArt, hit.c))) problems.push({ msg: `Assets Req List ${lc}${rArt}: artwork link is empty for “${short(p.name)}”.`, target: tp("artwork") });
+      if (!hsbCellLink(s2.getCell(rBox, hit.c))) problems.push({ msg: `Assets Req List ${lc}${rBox}: boxshot link is empty for “${short(p.name)}”.`, target: tp("artwork") });
       const ap = hsbCellText(s2.getCell(rPrice, hit.c)).trim();
-      if (!ap) problems.push(`Assets Req List ${lc}${rPrice}: MSRP is empty for “${short(p.name)}”.`);
-      else if (p.price && ap !== p.price) problems.push(`Price mismatch for “${short(p.name)}”: $${p.price} on Line-up, $${ap} on Assets Req List ${lc}${rPrice}.`);
+      if (!ap) problems.push({ msg: `Assets Req List ${lc}${rPrice}: MSRP is empty for “${short(p.name)}”.`, target: tp("price") });
+      else if (p.price && ap !== p.price) problems.push({ msg: `Price mismatch for “${short(p.name)}”: $${p.price} on Line-up, $${ap} on Assets Req List ${lc}${rPrice}.`, target: tp("price") });
     }
     const k = top5Names.findIndex(n => norm(n) === norm(p.name));
     if (k >= 0) p.top5 = k + 1;
   });
-  cols.filter(x => !used.has(x.c)).forEach(x => problems.push(`Assets Req List column ${L(x.c)} (“${short(x.name || "no name")}”) isn't on the Line-up tab, so it was left out.`));
+  cols.filter(x => !used.has(x.c)).forEach(x => problems.push({ msg: `Assets Req List column ${L(x.c)} (“${short(x.name || "no name")}”) isn't on the Line-up tab, so it was left out.`, target: null }));
   // Rows that should be identical in every column
   const usedCols = cols.filter(x => used.has(x.c));
   const sameRows = HSB_PROFILE_KEYS.concat(["redeemUrl", "iconUrl"]).filter(k => AR[k]);
@@ -961,12 +995,14 @@ function hsbReadWorkbook(wb) {
     const vals = usedCols.map(x => hsbCellText(s2.getCell(r, x.c)).trim());
     const blanks = usedCols.filter((x, j) => !vals[j]).map(x => L(x.c));
     const label = short(T(s2, "A" + r).replace(/:$/, ""));
-    if (blanks.length && blanks.length < usedCols.length) problems.push(`Assets Req List row ${r} (${label}): empty in ${blanks.length > 6 ? blanks.length + " columns" : "column" + (blanks.length > 1 ? "s " : " ") + blanks.join(", ")}.`);
-    else if (blanks.length === usedCols.length && usedCols.length) problems.push(`Assets Req List row ${r} (${label}): empty in every column.`);
+    const tg = { type: "profile", key }, optional = HSB_OPTIONAL_KEYS.includes(key);
+    const cols_ = list => list.length > 6 ? `${list.length} columns` : `column${list.length > 1 ? "s" : ""} ${list.join(", ")}`;
+    if (!optional && blanks.length && blanks.length < usedCols.length) problems.push({ msg: `Assets Req List row ${r} (${label}): empty in ${cols_(blanks)}.`, target: tg });
+    else if (!optional && blanks.length === usedCols.length && usedCols.length) problems.push({ msg: `Assets Req List row ${r} (${label}): empty in every column.`, target: tg });
     const filled = vals.filter(Boolean);
     if (new Set(filled).size > 1) {
-      const odd = usedCols.filter((x, j) => vals[j] && vals[j] !== filled[0]).map(x => L(x.c));
-      problems.push(`Assets Req List row ${r} (${label}): column${odd.length > 1 ? "s" : ""} ${odd.length > 6 ? odd.length + " columns" : odd.join(", ")} differ from the first course. The download uses one value for all.`);
+      const first = usedCols[vals.findIndex(Boolean)], odd = usedCols.filter((x, j) => vals[j] && vals[j] !== filled[0]).map(x => L(x.c));
+      problems.push({ msg: `Assets Req List row ${r} (${label}): ${cols_(odd)} ${odd.length > 1 ? "have" : "has"} a different answer from column ${L(first.c)}. The download uses one answer for every course, the one in the Publisher step.`, target: tg });
     }
   }
   // Profile from first filled column
@@ -1008,6 +1044,8 @@ const HSB_ASSET_LABELS = [
 const HSB_PROFILE_KEYS = ["version", "sysreq", "licenseLimits", "licenseDuration", "users", "reinstalls", "region", "upgrade", "eula",
   "redemptionLimits", "redeemDeadline", "deadlineAffects", "stack", "multiple", "redemptionInstr", "delivery", "steps", "psd", "video",
   "extraImages", "support", "website"];
+// Answers Humble Bundle doesn't require: never listed as missing
+const HSB_OPTIONAL_KEYS = ["extraImages"];
 
 function hsbColNum(letters) { let n = 0; for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64); return n; }
 function hsbColName(n) { let s = ""; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - 1 - m) / 26; } return s; }
@@ -1286,7 +1324,7 @@ function normalise(s) {
   s.bundle = Object.assign({ title: "", launch: "", end: "", finalizedBy: "", assetsDue: "", extension: "", charities: "", tiers: ["5", "8", "15"] }, s.bundle || {});
   s.profile = Object.assign({}, s.profile || {});
   s.marketing = Object.assign({ t1: "", t2: "", t3: "" }, s.marketing || {});
-  s.importProblems = Array.isArray(s.importProblems) ? s.importProblems : [];
+  s.importProblems = (Array.isArray(s.importProblems) ? s.importProblems : []).map(x => typeof x === "string" ? { msg: x, target: null } : x);
   s.products = (s.products || []).map(p => Object.assign({ name: "", tiers: "", link: "", price: "", artwork: "", description: "", top5: "", quotes: "", notes: "", guessed: false, aiSource: "" }, p));
 }
 function loadDraft() { try { const t = localStorage.getItem(DRAFT_KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
@@ -1328,7 +1366,8 @@ function renderStatic() {
     profileOpen = new Set(first >= 0 ? [first] : []);
   }
   const field = k => {
-    const [, label, kind] = PROFILE_FIELDS.find(f => f[0] === k);
+    const [, label0, kind] = PROFILE_FIELDS.find(f => f[0] === k);
+    const label = HSB_OPTIONAL_KEYS.includes(k) ? `${label0} <span class="opt">Optional</span>` : label0;
     const id = "pf-" + k, v = esc(state.profile[k] || "");
     return kind === "area"
       ? `<div class="field wide"><label for="${id}">${label}</label><textarea id="${id}" data-p="${k}" rows="${k === "about" ? 6 : 4}">${v}</textarea></div>`
@@ -1344,9 +1383,10 @@ function renderStatic() {
 function paintProfileGroups() {
   PROFILE_GROUPS.forEach(([, , keys], gi) => {
     const el = document.querySelector(`[data-gstat="${gi}"]`); if (!el) return;
-    const n = keys.filter(k => String(state.profile[k] || "").trim()).length;
-    el.className = "pgroup-status " + (n === keys.length ? "ok" : "todo");
-    el.innerHTML = n === keys.length ? `${ICON("check")} Complete` : `${n} of ${keys.length} filled`;
+    const req = keys.filter(k => !HSB_OPTIONAL_KEYS.includes(k));
+    const n = req.filter(k => String(state.profile[k] || "").trim()).length;
+    el.className = "pgroup-status " + (n === req.length ? "ok" : "todo");
+    el.innerHTML = n === req.length ? `${ICON("check")} Complete` : `${n} of ${req.length} filled`;
   });
   const b = brandForCourses();
   $("brandNote").innerHTML = b && b.profile && profileMatchesHost(state.profile, state.profile.name, b.host) ? `${ICON("check")} Matches the course links (${esc(b.host)})` : "";
@@ -1423,7 +1463,7 @@ function openDrawer(i, focusSel) {
   if (!state.products[i]) return;
   if (drawerI === null) drawerReturn = document.activeElement;
   drawerI = i;
-  $("drawer").hidden = false; $("scrim").hidden = false; document.body.style.overflow = "hidden";
+  $("drawer").hidden = false; $("scrim").hidden = false; document.body.style.overflow = "hidden"; document.body.classList.add("drawer-open");
   renderRows(); refresh();
   const f = focusSel ? $("drawerBody").querySelector(focusSel) : null;
   (f || $("drClose")).focus({ preventScroll: true });
@@ -1432,7 +1472,7 @@ function openDrawer(i, focusSel) {
 function closeDrawer() {
   if (drawerI === null) return;
   const i = drawerI; drawerI = null;
-  $("drawer").hidden = true; $("scrim").hidden = true; document.body.style.overflow = "";
+  $("drawer").hidden = true; $("scrim").hidden = true; document.body.style.overflow = ""; document.body.classList.remove("drawer-open");
   $("drawerBody").innerHTML = "";
   renderRows(); refresh();
   const back = $("rows").querySelector(`li[data-i="${i}"] .course-open`);
@@ -1553,7 +1593,7 @@ function computeIssues() {
   [1, 2, 3].forEach(k => { if (ps.length && !ps.some(p => tierSet(p.tiers).has(k))) gap("warn", "Courses", `Tier ${k} has no courses.`, null); });
 
   // Profile: every field
-  PROFILE_FIELDS.forEach(([k, label]) => { if (!String(pr[k] || "").trim()) gap("bad", "Publisher profile", `${label} is empty.`, { type: "profile", key: k }); });
+  PROFILE_FIELDS.forEach(([k, label]) => { if (!HSB_OPTIONAL_KEYS.includes(k) && !String(pr[k] || "").trim()) gap("bad", "Publisher profile", `${label} is empty.`, { type: "profile", key: k }); });
   ["redeemUrl", "iconUrl", "website"].forEach(k => { if (pr[k] && !isUrl(pr[k])) add("bad", "Publisher profile", `${PROFILE_FIELDS.find(f => f[0] === k)[1]} doesn't look like a web address.`, { type: "profile", key: k }); });
 
   // Description wording and course history
@@ -1612,8 +1652,38 @@ function paintFlags(cells) {
 const GROUP_ORDER = ["Duplicates", "Links", "Prices", "Course history", "Missing fields", "Courses", "Descriptions", "Bundle details", "Publisher profile", "Marketing"];
 let lastIssues = [];
 const fixLabel = f => f.kind === "spelling" ? "Fix spelling" : f.kind === "price" ? `Use $${f.value}` : f.kind === "brand" ? `Use ${f.name}` : "Fix with AI";
+const PROFILE_GROUP_OF = k => (PROFILE_GROUPS.find(g => g[2].includes(k)) || [""])[0];
+function whereOf(tg) {
+  if (!tg) return "";
+  if (tg.type === "product") { const p = state.products[tg.i]; if (!p) return ""; return tg.f === "top5" ? "Tiers & Top 5 · Top 5" : `Courses · ${tg.i + 1}. ${p.name.trim() || "Untitled course"} · ${FIELD_LABEL[tg.f] ? FIELD_LABEL[tg.f][0].toUpperCase() + FIELD_LABEL[tg.f].slice(1) : tg.f}`; }
+  if (tg.type === "profile") { const f = PROFILE_FIELDS.find(x => x[0] === tg.key); return `Publisher · ${PROFILE_GROUP_OF(tg.key)} · ${f ? f[1] : tg.key}`; }
+  if (tg.type === "tier") return `Tiers & Top 5 · Tier ${+tg.key + 1} price`;
+  if (tg.type === "bundle") return tg.key === "title" ? "Bundle title (top of the page)" : "Tiers & Top 5 · Dates and other details";
+  if (tg.type === "marketing") return `Marketing · Tier ${String(tg.key).slice(1)} highlights`;
+  return "";
+}
+// One row per check: the whole row takes you to the field; a fix, when there is one, sits on the right
+function issueRow(level, pill, msg, target, attr, fixHtml) {
+  const where = whereOf(target);
+  const inner = `<span class="pill">${pill}</span><span class="issue-text"><span class="msg">${esc(msg)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</span>`;
+  return `<li class="${level}">${target && where !== ""
+    ? `<button type="button" class="issue-main" ${attr} title="Go to this field">${inner}${ICON("chev-r", "icon sm go-chev")}</button>`
+    : `<div class="issue-main static">${inner}</div>`}${fixHtml || ""}</li>`;
+}
 function issueLi(x, idx, prefix) {
-  return `<li class="${x.level}"><span class="pill">${x.level === "bad" ? "Fix" : "Check"}</span><span>${esc(x.msg)}</span>${x.fix ? `<button type="button" class="go" data-fixi="${prefix}${idx}">${fixLabel(x.fix)}</button>` : ""}${x.target ? `<button type="button" class="go" data-go="${prefix}${idx}">Show</button>` : ""}</li>`;
+  return issueRow(x.level, x.level === "bad" ? "Fix" : "Check", x.msg, x.target, `data-go="${prefix}${idx}"`,
+    x.fix ? `<button type="button" class="issue-fix" data-fixi="${prefix}${idx}">${fixLabel(x.fix)}</button>` : "");
+}
+const CHIP_MATCH = {
+  "Names": t => t.type === "product" && t.f === "name", "Tiers": t => t.type === "product" && t.f === "tiers",
+  "Course links": t => t.type === "product" && t.f === "link", "MSRP": t => t.type === "product" && t.f === "price",
+  "Artwork": t => t.type === "product" && t.f === "artwork", "Descriptions": t => t.type === "product" && t.f === "description",
+  "Top 5": t => t.type === "product" && t.f === "top5", "Bundle details": t => t.type === "bundle" || t.type === "tier",
+  "Publisher profile": t => t.type === "profile", "Tier 1 highlights": t => t.type === "marketing" && t.key === "t1"
+};
+function firstIssue(pred) {
+  const vis = lastIssues.filter(x => x.target && (showGaps || !x.gap));
+  return vis.find(pred) || lastIssues.find(x => x.target && pred(x));
 }
 // Empty fields stay quiet while the bundle is being filled in. They are listed once the user
 // clicks Download / Save to Drive, imports a sheet, or asks for them; then they stay on, live.
@@ -1631,7 +1701,7 @@ function progressItems() {
     ["Descriptions", cnt(p => (p.description || "").trim()), n],
     ["Top 5", Math.min(5, ps.map(p => Number(p.top5)).filter(Boolean).length), Math.min(5, n)],
     ["Bundle details", REQ_BUNDLE.filter(([k]) => String(state.bundle[k] || "").trim()).length + state.bundle.tiers.filter(v => Number(v) > 0).length, REQ_BUNDLE.length + 3],
-    ["Publisher profile", PROFILE_FIELDS.filter(([k]) => String(state.profile[k] || "").trim()).length, PROFILE_FIELDS.length],
+    ["Publisher profile", PROFILE_FIELDS.filter(([k]) => !HSB_OPTIONAL_KEYS.includes(k) && String(state.profile[k] || "").trim()).length, PROFILE_FIELDS.filter(([k]) => !HSB_OPTIONAL_KEYS.includes(k)).length],
     ["Tier 1 highlights", String(state.marketing.t1 || "").trim() ? 1 : 0, 1]
   ];
   return items.filter(x => x[0] === "Courses" || x[2] > 0).map(([label, done, total, flag]) => ({ label, done, total, ok: flag !== undefined ? flag : done >= total }));
@@ -1653,10 +1723,12 @@ function renderChecks() {
     ? `<button type="button" class="linkish" id="gapsToggle">Hide empty fields until download</button>`
     : (hiddenGaps ? `<button type="button" class="linkish" id="gapsToggle">Show what's missing (${hiddenGaps})</button>` : "");
   $("checkCounts").innerHTML = (issues.length
-    ? `${nb ? `<span class="count-pill bad">${nb} to fix</span>` : ""}${nw ? `<span class="count-pill warn">${nw} to check</span>` : ""}${nDup ? `<span class="count-pill bad">${nDup} duplicate${nDup > 1 ? "s" : ""}</span>` : ""}`
+    ? `${nb ? `<button type="button" class="count-pill bad" data-first="bad" title="Go to the first one">${nb} to fix</button>` : ""}${nw ? `<button type="button" class="count-pill warn" data-first="warn" title="Go to the first one">${nw} to check</button>` : ""}${nDup ? `<button type="button" class="count-pill bad" data-first="dup" title="Go to the first one">${nDup} duplicate${nDup > 1 ? "s" : ""}</button>` : ""}`
     : (hiddenGaps ? `<span class="count-pill ok">No mistakes so far</span>` : `<span class="count-pill ok">All fields filled, no duplicates</span>`)) + toggle;
   const indexed = lastIssues.map((x, k) => [x, k]).filter(([x]) => showGaps || !x.gap);
-  const progress = showGaps ? "" : `<div class="progress-box"><div class="progress-chips">${progressItems().map(it => `<span class="pchip${it.ok ? " done" : ""}">${it.ok ? "✓ " : ""}${esc(it.label)} <b>${it.label === "Courses" ? it.done : `${it.done}/${it.total}`}</b></span>`).join("")}</div>
+  const progress = showGaps ? "" : `<div class="progress-box"><div class="progress-chips">${progressItems().map(it => it.ok || !CHIP_MATCH[it.label]
+      ? `<span class="pchip${it.ok ? " done" : ""}">${it.ok ? ICON("check") : ""}${esc(it.label)} <b>${it.label === "Courses" ? it.done : `${it.done}/${it.total}`}</b></span>`
+      : `<button type="button" class="pchip" data-chip="${esc(it.label)}" title="Go to the first empty one">${esc(it.label)} <b>${it.done}/${it.total}</b></button>`).join("")}</div>
     <p class="muted" style="margin:0;font-size:12.5px">${hiddenGaps ? `Empty fields are listed when you click <strong>Download</strong> or <strong>Save to Drive</strong>. ` : ""}Duplicates and broken links show here straight away.</p></div>`;
   if (!issues.length) $("issues").innerHTML = progress + (showGaps || !hiddenGaps ? `<p class="all-good" style="margin:0">Every field is filled in and nothing is duplicated. Ready to download.</p>` : "");
   else {
@@ -1673,23 +1745,23 @@ function renderChecks() {
   $("importBox").hidden = !ip.length;
   if (ip.length) {
     $("importTitle").textContent = `${ip.length} problem${ip.length > 1 ? "s" : ""} found in ${state.importFile || "the imported file"}`;
-    $("importList").innerHTML = ip.map(m => `<li class="warn"><span class="pill">File</span><span>${esc(m)}</span></li>`).join("");
+    $("importList").innerHTML = ip.map((m, k) => issueRow("warn", "File", m.msg, m.target && (m.target.type !== "product" || state.products[m.target.i]) ? m.target : null, `data-igo="${k}"`, "")).join("");
   }
   // summary tiles
   const ps = state.products, tiers = state.bundle.tiers;
-  const tile = (k, v, s, cls = "") => `<div class="tile ${cls}"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></div>`;
-  let html = tile("Courses", ps.length, `${ps.filter(p => (p.description || "").trim()).length} with descriptions`);
+  const tile = (k, v, s, cls = "", attr = "") => `<button type="button" class="tile ${cls}" ${attr}><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></button>`;
+  let html = tile("Courses", ps.length, `${ps.filter(p => (p.description || "").trim()).length} with descriptions`, "", `data-go-step="courses" title="Go to Courses"`);
   [1, 2, 3].forEach(k => {
     const inT = ps.filter(p => tierSet(p.tiers).has(k));
     const value = inT.reduce((a, p) => a + (Number(p.price) || 0), 0);
-    html += tile(`Tier ${k} · $${esc(tiers[k - 1] || "?")}`, `${inT.length} course${inT.length === 1 ? "" : "s"}`, `$${value.toLocaleString()} MSRP value`);
+    html += tile(`Tier ${k} · $${esc(tiers[k - 1] || "?")}`, `${inT.length} course${inT.length === 1 ? "" : "s"}`, `$${value.toLocaleString()} MSRP value`, "", `data-go-step="tiers" title="Go to Tiers & Top 5"`);
   });
   if (showGaps || !hiddenGaps) {
-    html += tile("Ready to submit?", nb ? `${nb} to fix` : (nw ? "Almost" : "Yes"), `${nDup ? nDup + " duplicate" + (nDup > 1 ? "s" : "") + " · " : ""}${nw} to check`, "status" + (nb ? " has-bad" : nw ? " has-warn" : ""));
+    html += tile("Ready to submit?", nb ? `${nb} to fix` : (nw ? "Almost" : "Yes"), `${nDup ? nDup + " duplicate" + (nDup > 1 ? "s" : "") + " · " : ""}${nw} to check`, "status" + (nb ? " has-bad" : nw ? " has-warn" : ""), nb || nw ? `data-first="${nb ? "bad" : "warn"}" title="Go to the first one"` : `data-action="download" title="Download"`);
   } else {
     const pi = progressItems().filter(x => x.label !== "Courses");
     const pct = Math.round(100 * pi.reduce((a, x) => a + Math.min(x.done, x.total), 0) / Math.max(1, pi.reduce((a, x) => a + x.total, 0)));
-    html += tile("Filling in", nb ? `${nb} to fix` : `${pct}% done`, nb ? "Mistakes to fix now" : "Missing fields listed at download", "status" + (nb ? " has-bad" : " in-progress"));
+    html += tile("Filling in", nb ? `${nb} to fix` : `${pct}% done`, nb ? "Mistakes to fix now" : "Missing fields listed at download", "status" + (nb ? " has-bad" : " in-progress"), nb ? `data-first="bad" title="Go to the first one"` : `data-first="any" title="Go to the first empty field"`);
   }
   $("summary").innerHTML = html;
   paintSteps(issues, nb, nw);
@@ -1728,6 +1800,15 @@ $("issues").addEventListener("click", e => {
 });
 $("onlyProblems").onchange = () => renderChecks();
 $("checkCounts").addEventListener("click", e => { if (e.target.id === "gapsToggle") { showGaps = !showGaps; renderChecks(); } });
+function goFirst(kind) {
+  const x = kind === "dup" ? firstIssue(x => x.group === "Duplicates") : kind === "any" ? firstIssue(() => true) : firstIssue(x => x.level === kind);
+  if (x) goTo(x.target);
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-first]"); if (f && f.closest("#checksCard, #summary")) { goFirst(f.dataset.first); return; }
+  const c = e.target.closest("[data-chip]"); if (c) { const m = CHIP_MATCH[c.dataset.chip]; const x = m && firstIssue(x => m(x.target)); if (x) goTo(x.target); return; }
+  const ig = e.target.closest("[data-igo]"); if (ig) { const m = (state.importProblems || [])[+ig.dataset.igo]; if (m && m.target) goTo(m.target); }
+});
 
 function targetEl(tg, prepare) {
   if (!tg) return null;
@@ -2457,7 +2538,7 @@ $("unlockSkip").onclick = () => { $("unlockModal").hidden = true; conn.dismissed
 $("connectBtn").onclick = () => showUnlock("");
 
 function renderMode() {
-  $("verTag").textContent = "v8 · 26 Nov · " + (HAS_GAS ? "running in Apps Script" : "web version");
+  $("verTag").textContent = "v8.1 · 26 Nov · " + (HAS_GAS ? "running in Apps Script" : "web version");
   document.querySelectorAll("#aiDescBtn,#aiMktBtn,[data-ai-tier]").forEach(b => { b.classList.toggle("ai-off", !cfg.aiEnabled); b.title = cfg.aiEnabled ? "" : aiOffMsg(); });
   $("driveBtn").hidden = $("driveBtn2").hidden = !api.backend;
   $("pastBtn").hidden = $("pastBtnEmpty").hidden = !api.backend;
@@ -2862,7 +2943,7 @@ function showStep(s, keepScroll) {
   if (location.hash !== "#" + s) { try { history.replaceState(null, "", "#" + s); } catch (e) {} }
   if (!keepScroll) window.scrollTo(0, 0);
 }
-window.addEventListener("hashchange", () => showStep(location.hash.slice(1)));
+window.addEventListener("hashchange", () => { closeDrawer(); showStep(location.hash.slice(1)); });
 const tablist = document.querySelector(".steps");
 tablist.addEventListener("click", e => { const t = e.target.closest(".step-tab"); if (t) { closeDrawer(); location.hash = t.dataset.step; } });
 tablist.addEventListener("keydown", e => {
